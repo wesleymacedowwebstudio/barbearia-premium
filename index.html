@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbearia Premium</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1 class="logo">
+    Barbearia
+    <span>Premium 💈✂️</span>
+  </h1>
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav id="menu">
+    <a href="#home">Início</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#agendamento">Agendamento</a>
+  </nav>
+</header>
+
+<section class="banner">
+  <h2>Seu estilo começa aqui</h2>
+  <p>Cortes modernos, barba e atendimento premium</p>
+  <a href="#agendamento" class="btn">Agendar agora</a>
+</section>
+
+<section id="servicos" class="servicos">
+  <h2>Serviços</h2>
+  <div class="cards">
+    <div class="card"><h3>Corte</h3><p>R$ 30</p></div>
+    <div class="card"><h3>Barba</h3><p>R$ 20</p></div>
+    <div class="card"><h3>Corte + Barba</h3><p>R$ 45</p></div>
+  </div>
+</section>
+
+<section id="agendamento" class="agendamento">
+  <h2>Agende seu horário</h2>
+
+  <div class="info-agendamento">
+    Coloque seu nome e escolha a data, horário e serviço para finalizar seu agendamento 💈
+  </div>
+
+  <form id="formAgendamento">
+    <input type="text" id="nome" placeholder="Seu nome" required>
+
+    <input type="date" id="data" lang="pt-BR" required>
+
+    <select id="hora" required>
+      <option value="">Escolha um horário</option>
+    </select>
+
+    <select id="servico" required>
+      <option value="">Escolha um serviço</option>
+      <option>Corte</option>
+      <option>Barba</option>
+      <option>Corte + Barba</option>
+    </select>
+
+    <button type="submit">Agendar via WhatsApp</button>
+  </form>
+
+  <p id="mensagem"></p>
+</section>
+
+<footer>
+  <p>© 2026 Barbearia Premium</p>
+</footer>
+
+<script>
+const horariosDisponiveis = [
+  "09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"
+];
+
+const horaSelect = document.getElementById('hora');
+
+function carregarHorarios() {
+  horaSelect.innerHTML = '<option value="">Escolha um horário</option>';
+  horariosDisponiveis.forEach(h => {
+    const option = document.createElement('option');
+    option.value = h;
+    option.textContent = h;
+    horaSelect.appendChild(option);
+  });
+}
+
+carregarHorarios();
+
+const form = document.getElementById('formAgendamento');
+const mensagem = document.getElementById('mensagem');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const nome = document.getElementById('nome').value;
+  const data = document.getElementById('data').value;
+  const hora = document.getElementById('hora').value;
+  const servico = document.getElementById('servico').value;
+
+  if (!nome || !data || !hora || !servico) {
+    mensagem.textContent = "Preencha todos os campos!";
+    return;
+  }
+
+  const telefone = "5521999999999"; // TROQUE PELO SEU
+  const texto = `Olá, meu nome é ${nome}. Quero agendar um ${servico} no dia ${data} às ${hora}.`;
+  const url = `https://wa.me/${telefone}?text=${encodeURIComponent(texto)}`;
+
+  window.open(url, '_blank');
+
+  mensagem.textContent = "Redirecionando para o WhatsApp...";
+  form.reset();
+});
+
+  const hamburger = document.getElementById('hamburger');
+  const menu = document.getElementById('menu');
+
+  hamburger.addEventListener('click', () => {
+    menu.classList.toggle('active');
+});
+</script>
+
+</body>
+</html>

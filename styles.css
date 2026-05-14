@@ -1,0 +1,226 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #0f0f0f;
+  color: #fff;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: #000;
+}
+
+header nav a {
+  color: #fff;
+  margin-left: 15px;
+  text-decoration: none;
+}
+
+.banner {
+  height: 250px;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+  url('https://media.istockphoto.com/id/1797031057/pt/foto/barbershop-concept-hairdressing-tools-on-dark-background-top-view-space-for-text-hair.jpg?s=612x612&w=0&k=20&c=8bUnpXXgc5xIOZd3hK3JUbGJ-EMhBILwLMqNw8IRTwQ=');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #000, #222);
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #00c853;
+  color: #000;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+h2{
+  padding: 10px;
+}
+.servicos {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #1e1e1e;
+  padding: 20px;
+  border-radius: 10px;
+  width: 200px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.agendamento {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.info-agendamento{
+  max-width:300px;
+  margin:0 auto 15px;
+  background:#1a1a1a;
+  border:1px solid #333;
+  padding:12px;
+  border-radius:10px;
+  color:#fff;
+  font-size:14px;
+  text-align:center;
+  opacity:0.95;
+}
+
+input,
+select,
+textarea{
+  background:#fff !important;
+  color:#000 !important;
+  -webkit-appearance:none;
+  appearance:none;
+}
+
+input::placeholder{
+  color:#555;
+}
+
+input, select, button {
+  padding: 12px;
+  border-radius: 5px;
+  border: none;
+}
+
+form {
+  max-width:300px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+input,
+select,
+button{
+  width:100%;
+}
+
+input[type="date"]{
+  background:#fff !important;
+  color:#000 !important;
+  font-size:16px;
+  min-height:48px;
+}
+
+button {
+  background: #00c853;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #000;
+}
+
+.hamburger{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+  gap:5px;
+}
+
+.hamburger span{
+  width:28px;
+  height:3px;
+  background:#fff;
+  border-radius:5px;
+}
+
+.logo{
+  display:flex;
+  flex-direction:column;
+}
+
+.logo span{
+  display:block;
+}
+
+@media (max-width: 600px) {
+  .logo{
+    width:100%;
+    text-align:center;
+    font-size:32px;
+    line-height:1.1;
+  }
+
+  .logo span{
+    font-size:28px;
+    margin-top:5px;
+  }
+
+  header{
+    position: relative;
+    align-items:flex-start;
+  }
+
+  .hamburger{
+    display: flex;
+    position:absolute;
+    top:25px;
+    right:20px;
+  }
+
+  nav{
+    display:none;
+    flex-direction:column;
+    position:absolute;
+    top:70px;
+    right:20px;
+    background:#111;
+    padding:15px;
+    border-radius:10px;
+    gap:15px;
+  }
+
+  nav.active{
+    display:flex;
+  }
+
+  header nav a{
+    margin-left:0;
+  }
+}
